@@ -16,6 +16,7 @@ SKILLS = (
     "implement-vision",
     "chart-program",
     "save-discussion",
+    "delete-comment",
     "github-writing",
     "test-first-development",
 )
