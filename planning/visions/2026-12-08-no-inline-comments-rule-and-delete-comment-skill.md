@@ -15,7 +15,7 @@ This vision delivers two lean additions to PCE:
 
 ### 1. Going-forward no-inline-comments rule
 
-- **Core rule:** Do not write inline comments in new or modified code. Rely on clear naming and structure instead, and never use comments to excuse a hack or workaround.
+- **Core rule:** Do not write inline or block comments in new or modified code (i.e., any non-docstring code comments, whether end-of-line or standalone). Rely on clear naming and structure instead, and never use comments to excuse a hack or workaround.
 - **Allowed exceptions:**
   - Docstrings on user-facing functions.
   - Mechanical directives genuinely required by tools, linters, or typecheckers (for example `# noqa`, `# type: ignore`, `@ts-expect-error`) and file headers explicitly required by the target repository.
@@ -44,7 +44,7 @@ This vision delivers two lean additions to PCE:
 
 ## Repository Facts
 
-- `skills/test-first-development/SKILL.md` is loaded via global `AGENTS.md` (managed by `scripts/install.py`) whenever code or tests are implemented or reviewed, and `skills/implement-vision/SKILL.md` also requires following it.
+- `skills/test-first-development/SKILL.md` is loaded via global `AGENTS.md` (`~/.prime/agent/AGENTS.md` and `~/.gemini/AGENTS.md`, managed by `scripts/install.py`) whenever code or tests are implemented or reviewed, and `skills/implement-vision/SKILL.md` also requires following it.
 - `scripts/install.py` defines the explicit `skills` tuple linked into `~/.claude/skills`, `~/.codex/skills`, `~/.prime/agent/skills`, and `~/.gemini/skills`.
 - `tests/test_skill_contracts.py` asserts the exact set of skill directories in `skills/`, their `SKILL.md` frontmatter (`name: <skill>`), and that all relative markdown links resolve.
 - `tests/test_install.py` tests `./install.sh` using isolated temporary `HOME` directories.
