@@ -12,7 +12,7 @@ class SkillContractTests(unittest.TestCase):
     def test_distribution_and_entrypoints(self) -> None:
         expected = {
             "chart-program", "save-discussion", "grill-me", "to-vision",
-            "implement-vision", "github-writing", "test-first-development",
+            "implement-vision", "delete-comment", "github-writing", "test-first-development",
         }
         self.assertEqual({p.name for p in SKILLS.iterdir() if p.is_dir()}, expected)
         for name in expected:

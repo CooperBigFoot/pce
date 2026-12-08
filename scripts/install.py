@@ -13,7 +13,7 @@ home = Path(home_value).expanduser().resolve(strict=False)
 
 skills = (
     "grill-me", "to-vision", "implement-vision",
-    "chart-program", "save-discussion",
+    "chart-program", "save-discussion", "delete-comment",
     "github-writing", "test-first-development",
 )
 skill_roots = (
