@@ -57,6 +57,7 @@ installed resources, not after each compaction.
 - [implement-vision](skills/implement-vision/SKILL.md): Implement a vision with delegation and independent review.
 - [chart-program](skills/chart-program/SKILL.md): Chart a large outcome as a Program and its Efforts.
 - [delete-comment](skills/delete-comment/SKILL.md): Audit and remove inline code comments in a chosen scope on demand.
+- [visualise](skills/visualise/SKILL.md): Create compact, offline HTML visual explainers on demand.
 
 Supporting guidance (loading it starts no workflow):
 

@@ -17,6 +17,7 @@ SKILLS = (
     "chart-program",
     "save-discussion",
     "delete-comment",
+    "visualise",
     "github-writing",
     "test-first-development",
 )
@@ -204,6 +205,8 @@ class InstallTests(unittest.TestCase):
                     self.assertIn(f"~/{guidance_root}/skills/{name}/SKILL.md", text)
                     self.assertTrue((home / guidance_root / "skills" / name / "SKILL.md").is_file())
                 self.assertNotIn("compaction", text)
+                self.assertNotIn("visualise", text)
+                self.assertFalse((home / "artifacts").exists())
                 self.assertEqual(self.run_installer(home).returncode, 0)
                 self.assertEqual(agents.read_bytes(), content)
 
@@ -230,6 +233,8 @@ class InstallTests(unittest.TestCase):
                 self.assertTrue(updated.endswith(suffix))
                 self.assertNotIn(b"Old PCE pointers", updated)
                 self.assertIn(b"skills/github-writing/SKILL.md", updated)
+                self.assertNotIn(b"visualise", updated)
+                self.assertFalse((home / "artifacts").exists())
                 self.assertEqual(agents.stat().st_mode & 0o777, 0o640)
                 self.assertEqual(self.run_installer(home).returncode, 0)
                 self.assertEqual(agents.read_bytes(), updated)
