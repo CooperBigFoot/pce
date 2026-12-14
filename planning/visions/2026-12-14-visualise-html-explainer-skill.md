@@ -14,7 +14,7 @@ This vision adds an on-demand `visualise` skill to PCE that directs agents to pr
 
 - **Skill surface:** Add `skills/visualise/SKILL.md`, link it through `scripts/install.py` into all four supported tool skill directories (`~/.claude/skills`, `~/.codex/skills`, `~/.prime/agent/skills`, and `~/.gemini/skills`), document it in `README.md`, and cover it in `tests/test_skill_contracts.py` and `tests/test_install.py`.
 - **Strictly on-demand:** Do **not** add an ambient pointer to the `<!-- pce:guidance -->` section in `~/.prime/agent/AGENTS.md` or `~/.gemini/AGENTS.md`. Routine chat responses stay unaffected unless the user asks for a visual explanation.
-- **Relationship to `plot-style`:** Keep `visualise` self-contained with its own lightweight baseline palette and figure conventions, and instruct the agent to defer to `plot-style` whenever that skill is installed in the environment. Do not depend on `~/uzh-results` or any external repository being present.
+- **Relationship to `plot-style`:** Keep `visualise` self-contained with its own lightweight baseline palette and figure conventions, and instruct the agent to defer chart and SVG figure styling to `plot-style` whenever that skill is installed in the environment (while Section 3 continues to govern the HTML page shell). Do not depend on `~/uzh-results` or any external repository being present.
 
 ### 2. Output location, packaging, and chat reply
 
@@ -35,7 +35,7 @@ This vision adds an on-demand `visualise` skill to PCE that directs agents to pr
 - **Balance words and visuals:** Avoid both walls of text and pages stuffed with redundant figures. Tight prose and purposeful visuals should work together to explain the most with the smallest HTML page.
 - **Minimal text on figures:** Simple conceptual illustrations and diagrams should visually show ideas rather than pack sentences into boxes. Keep node labels and verb-labeled connectors terse.
 - **Programmatic graphics only:** Never fall back to ASCII box-drawing diagrams and never pull in Mermaid. Generate SVGs and data plots with code (for example Python scripts) that measures and computes layout geometry, grids, spacing, and text fit beforehand rather than hand-eyeballing coordinates.
-- **Mandatory figure-level PNG verification:** Render every generated SVG to PNG (`resvg-py`, e.g., via `uv run --no-project --with resvg-py`) and visually inspect every generated PNG or Matplotlib plot before finishing to verify zero clipped text, overlaps, or legend collisions.
+- **Mandatory figure-level PNG verification:** Render every generated SVG to PNG (`resvg-py`, e.g., via `uv run --no-project --with resvg-py`, or another available local rasterizer if `resvg-py` is unavailable) and visually inspect every generated PNG or Matplotlib plot before finishing to verify zero clipped text, overlaps, or legend collisions. If a harness lacks both rasterization and image-reading capability, note the unverified figure explicitly as a caveat rather than claiming it was inspected.
 
 ### 5. Interactivity (“mit Gefühl”)
 
