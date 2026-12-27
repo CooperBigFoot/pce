@@ -12,6 +12,7 @@ if not home_value:
 home = Path(home_value).expanduser().resolve(strict=False)
 
 skills = (
+    "best-of-n",
     "grill-me", "to-vision", "implement-vision",
     "chart-program", "save-discussion", "delete-comment", "visualise",
     "github-writing", "test-first-development",

@@ -11,7 +11,7 @@ SKILLS = ROOT / "skills"
 class SkillContractTests(unittest.TestCase):
     def test_distribution_and_entrypoints(self) -> None:
         expected = {
-            "chart-program", "save-discussion", "grill-me", "to-vision",
+            "best-of-n", "chart-program", "save-discussion", "grill-me", "to-vision",
             "implement-vision", "delete-comment", "visualise", "github-writing",
             "test-first-development",
         }

@@ -29,7 +29,7 @@ Give implementation owners the complete vision, relevant source context, constra
 
 Follow [test-first development](../test-first-development/SKILL.md) for code and tests and [github-writing](../github-writing/SKILL.md) for GitHub text. Keep private data private. Match requirements to source, meaningful tests, and observed results; investigate contradictory or missing evidence.
 
-Experiment only when useful and within scope and authority. Prefer the simplest supported solution; discard prototypes without ongoing value. For experiments informing a meaningful decision, keep brief questions, observations, limitations, and decisions in `planning/experimentation/<vision-filename>.md`, linked to the vision—not an exhaustive log. Experiments replace neither testing nor independent review.
+When a slice admits meaningfully different plausible designs with real trade-offs and checkable criteria, use [best-of-n](../best-of-n/SKILL.md) to try isolated candidates, select the best verified approach, discard the rest, and capture a brief selection summary in the PR or completion report rather than committing experiment logs by default. The winning candidate still goes through test-first verification, independent PR review, and target-branch completion verification; Best-of-N replaces neither testing nor independent review.
 
 ## Review and deliver
 

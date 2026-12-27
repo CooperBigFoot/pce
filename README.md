@@ -54,10 +54,11 @@ installed resources, not after each compaction.
 - [grill-me](skills/grill-me/SKILL.md): Clarify and design an idea, or resume a saved discussion issue.
 - [save-discussion](skills/save-discussion/SKILL.md): Save a discussion to a GitHub issue, or branch an experiment issue from it.
 - [to-vision](skills/to-vision/SKILL.md): Author, publish, and verify a durable vision.
-- [implement-vision](skills/implement-vision/SKILL.md): Implement a vision with delegation and independent review.
+- [implement-vision](skills/implement-vision/SKILL.md): Implement a vision with delegation, optional Best-of-N selection, and independent review.
+- [best-of-n](skills/best-of-n/SKILL.md): Run bounded isolated candidate implementations against frozen criteria, select the best verified candidate, and discard the rest.
 - [chart-program](skills/chart-program/SKILL.md): Chart a large outcome as a Program and its Efforts.
 - [delete-comment](skills/delete-comment/SKILL.md): Audit and remove inline code comments in a chosen scope on demand.
-- [visualise](skills/visualise/SKILL.md): Create compact, offline HTML visual explainers on demand.
+- [visualise](skills/visualise/SKILL.md): Create and iteratively refine compact, offline HTML visual explainers with minimal technical SVG illustrations and plots on demand.
 
 Supporting guidance (loading it starts no workflow):
 
