@@ -1,6 +1,6 @@
 ---
 name: visualise
-description: Create compact, offline HTML visual explainers pairing concise prose, native MathML, and programmatically measured didactic figures on demand. Use when asked to visualise, explain visually, or present a concept, math, architecture, benchmark, or result in HTML.
+description: Create and iteratively refine compact, offline HTML visual explainers pairing concise prose, native MathML, and minimal technical SVG illustrations or data plots on demand. Use when asked to visualise, explain visually, or present a concept, math, architecture, benchmark, or result in HTML.
 ---
 
 # Visualise
@@ -9,11 +9,13 @@ Produce compact, offline HTML explainers that maximize understanding in the smal
 
 Balance words and visuals: avoid both walls of text and pages stuffed with redundant figures. Tight prose and purposeful visuals should carry different parts of the explanation rather than repeating each other.
 
-## Output location and chat reply
+## Visual session, output location, and chat reply
 
-- Across all harnesses (including Antigravity), write the page to `~/artifacts/YYYY-MM-DD-<slug>/index.html` with a sibling `figures/` directory (`*.svg`, `*.png` referenced via relative paths such as `figures/diagram.svg`), unless the user explicitly specifies another path.
-- Create `~/artifacts/YYYY-MM-DD-<slug>/` on demand at runtime. If that directory already exists for the same day and slug, append `-2`, `-3`, etc. instead of overwriting it, unless the user explicitly asked to update an existing explainer.
-- Keep the chat reply brief: point to the generated `index.html` with a clickable `file://` link and highlight only the key takeaway or open decision. Do not repeat the document in chat, and do **not** emit an `open <path>` command.
+- **Sticky visual session:** Once `visualise` is invoked in a conversation, keep answering substantive conceptual follow-ups, clarifications, and deeper dives in HTML (with the same brief chat pointer and clickable `file://` link) until the user explicitly asks for plain chat or moves to an unrelated task.
+- **Update in place by default:** When a follow-up clarifies, refines, or deepens the current explainer, update the active `~/artifacts/YYYY-MM-DD-<slug>/index.html` (and its sibling `figures/`) in place—refining the unclear section or figure, or appending a concise follow-up section—so the user can refresh their open browser tab instead of opening a new folder every turn.
+- **New directory on initial call or topic pivot:** Across all harnesses (including Antigravity), on the initial invocation of a session—or when the topic clearly pivots or the user asks for a separate explainer—create `~/artifacts/YYYY-MM-DD-<slug>/index.html` on demand with a sibling `figures/` directory (`*.svg`, `*.png` referenced via relative paths such as `figures/diagram.svg`), unless the user explicitly specifies another path. If an unrelated same-day directory with that slug already exists on disk, append `-2`, `-3`, etc. instead of overwriting it. Update in place only for the active session's explainer or when the user explicitly asks to update an existing explainer.
+- **Plain chat escape hatch:** Keep simple, brief factual clarifications that do not benefit from an HTML or visual update directly in chat.
+- **Brief chat reply:** Point to the generated or updated `index.html` with a clickable `file://` link and highlight only the key takeaway, what changed, or an open decision. Do not repeat the document in chat, and do **not** emit an `open <path>` command.
 
 ## Page aesthetic and offline self-containedness
 
@@ -25,10 +27,14 @@ Balance words and visuals: avoid both walls of text and pages stuffed with redun
 
 ## Didactic visuals and verification
 
-- **Defer figure styling to `plot-style` when installed:** This skill is self-contained with the baseline palette and figure conventions above. Whenever a `plot-style` skill is installed in the environment, defer chart and SVG figure styling to `plot-style` while keeping the HTML page shell governed by the aesthetic rules above. Never assume `plot-style`, `~/uzh-results`, or any external repository is present.
-- **Minimal text on figures:** Show ideas visually instead of packing sentences into boxes. Keep node labels and verb-labeled connectors terse.
-- **Programmatic graphics only:** Never fall back to ASCII box-drawing diagrams and never pull in Mermaid. Generate SVGs and data plots with code (for example Python scripts) that measures and computes layout geometry, grids, spacing, and text fit beforehand rather than hand-eyeballing coordinates.
-- **Mandatory figure-level PNG verification:** Render every generated SVG to PNG (`resvg-py`, for example via `uv run --no-project --with resvg-py`, or another available local rasterizer if `resvg-py` is unavailable) and visually inspect every generated PNG or Matplotlib plot before finishing to confirm zero clipped text, overlaps, or legend collisions.
+- **Match visual grammar to the subject:** Do not collapse every concept into boxes and arrows. Choose among three figure types:
+  - **Textbook schematic / conceptual illustration:** Minimal technical drawings like a textbook explaining difficult concepts (for example, physical cross-sections, hydrological or system reservoirs and fluxes, geometric constructions, coordinate frames, curves and shaded regions, or annotated model schematics) drawn with clean native SVG primitives (lines, Bezier curves, subtle palette fills, dashed reference lines, crisp callout leaders).
+  - **Structural diagram:** Boxes and terse verb-labeled connectors *only* when the subject truly is a pipeline, state machine, or software/system topology.
+  - **Data plot:** Measured data, distributions, or benchmarks. Whenever a `plot-style` skill is installed in the environment, defer chart styling to `plot-style` while keeping conceptual textbook drawings under `visualise`'s own minimal vector conventions and keeping the HTML page shell governed by the aesthetic rules above. Never assume `plot-style`, `~/uzh-results`, or any external repository is present.
+- **Minimal technical drawings only:** Do **not** generate decorative, magazine, or editorial artwork, and do **not** use raster or image-generator illustrations. Keep figures within the baseline plain white and ink/teal/terracotta/purple palette.
+- **Minimal text on figures:** Show ideas visually instead of packing sentences into boxes. Keep labels, callouts, and verb-labeled connectors terse.
+- **Pure vector SVG and plots:** Never fall back to ASCII box-drawing diagrams, never pull in Mermaid, and never embed raster or base64 images inside SVGs. Author clean native SVGs (with an explicit `viewBox`) directly when that produces the clearest technical schematic, or generate SVGs and data plots with code (for example Python scripts) whenever math, curves, grids, layout geometry, or data benefit from computed coordinates.
+- **Mandatory figure-level PNG verification:** Render every SVG figure (whether hand-authored or script-generated) to PNG (`resvg-py`, for example via `uv run --no-project --with resvg-py`, or another available local rasterizer if `resvg-py` is unavailable) and visually inspect every rendered PNG or Matplotlib plot before finishing to confirm zero clipped labels, overlaps, legend collisions, or visual artifacts.
 - **Honest verification caveat:** If the harness lacks both rasterization and image-reading capability, explicitly note the unverified figure as a caveat in the chat reply rather than claiming it was inspected. Full-page headless browser screenshots are not a baseline requirement; capture one only optionally when an interactive widget is added and browser tooling is available.
 
 ## Interactivity (“mit Gefühl”)

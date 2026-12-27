@@ -11,6 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 INSTALLER = ROOT / "install.sh"
 SKILLS = (
+    "best-of-n",
     "grill-me",
     "to-vision",
     "implement-vision",
@@ -104,6 +105,8 @@ class InstallTests(unittest.TestCase):
                         path = installed / source.name
                         self.assertEqual(path.read_bytes(), source.read_bytes())
                         targets = re.findall(r"\[[^]]+\]\(([^)]+\.md(?:#[^)]+)?)\)", path.read_text())
+                        if name == "implement-vision" and source.name == "SKILL.md":
+                            self.assertIn("../best-of-n/SKILL.md", targets)
                         for target in targets:
                             relative = target.split("#", 1)[0]
                             linked = path.parent / relative
@@ -206,6 +209,7 @@ class InstallTests(unittest.TestCase):
                     self.assertTrue((home / guidance_root / "skills" / name / "SKILL.md").is_file())
                 self.assertNotIn("compaction", text)
                 self.assertNotIn("visualise", text)
+                self.assertNotIn("best-of-n", text)
                 self.assertFalse((home / "artifacts").exists())
                 self.assertEqual(self.run_installer(home).returncode, 0)
                 self.assertEqual(agents.read_bytes(), content)
@@ -234,6 +238,7 @@ class InstallTests(unittest.TestCase):
                 self.assertNotIn(b"Old PCE pointers", updated)
                 self.assertIn(b"skills/github-writing/SKILL.md", updated)
                 self.assertNotIn(b"visualise", updated)
+                self.assertNotIn(b"best-of-n", updated)
                 self.assertFalse((home / "artifacts").exists())
                 self.assertEqual(agents.stat().st_mode & 0o777, 0o640)
                 self.assertEqual(self.run_installer(home).returncode, 0)
